@@ -1,0 +1,12 @@
+{
+  "name": "zhaohuo-recruit-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "找活儿招聘平台后端 - 零第三方依赖，仅用 Node 内置模块",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

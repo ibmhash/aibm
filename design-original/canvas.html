@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>招聘平台 V1 关键页面 — 原稿复原</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1c1f1d;color:#e8ece9;font-family:-apple-system,"PingFang SC",sans-serif;overflow:hidden}
+header{height:56px;display:flex;align-items:center;gap:16px;padding:0 20px;border-bottom:1px solid #333a35;background:#232724;position:fixed;top:0;left:0;right:0;z-index:10}
+header h1{font-size:15px;margin:0;font-weight:600}
+header .meta{font-size:12px;color:#9aa69e}
+header .ctrl{margin-left:auto;display:flex;gap:8px;align-items:center}
+header button{background:#333a35;border:1px solid #4a544d;color:#e8ece9;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px}
+header button:hover{background:#3f4942}
+header button.demo{background:#7a3428;border-color:#a24a38;color:#fff}
+header button.demo.off{background:#1f6b3f;border-color:#2c8a52}
+#zoomval{font-size:12px;color:#9aa69e;min-width:44px;text-align:center}
+#viewport{position:fixed;top:56px;left:0;right:0;bottom:0;overflow:auto;
+background-image:radial-gradient(#3a423c 1px,transparent 1px);background-size:20px 20px}
+#stage{position:relative;width:2270px;height:2812px;transform-origin:0 0}
+.card{position:absolute}
+.card-title{font-size:12px;color:#b9c4bc;margin:0 0 6px 2px;height:16px}
+iframe{border:1px solid #4a544d;border-radius:6px;display:block;background:#fff}
+</style></head><body>
+<header><h1>招聘平台 V1 关键页面</h1><span class="meta">Claude Artifact 原稿复原 · 14 个页面</span>
+<div class="ctrl"><button id="fit">适应窗口</button><button id="minus">−</button><span id="zoomval">100%</span><button id="plus">+</button><button id="single">单页模式</button><button id="demo" class="demo">清除模拟数据</button></div></header>
+<div id="viewport"><div id="stage">
+<div class="card" style="left:1880px;top:0px;width:390px">
+<div class="card-title">订单看板（招聘方）</div>
+<iframe src="pages/Board.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:0px;top:964px;width:390px">
+<div class="card-title">报名成功（求职者）</div>
+<iframe src="pages/Done.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:1410px;top:964px;width:390px">
+<div class="card-title">空状态（求职者）</div>
+<iframe src="pages/Empty.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:0px;top:1928px;width:390px">
+<div class="card-title">找活·图文卡（求职者）</div>
+<iframe src="pages/Feed.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:1880px;top:964px;width:390px">
+<div class="card-title">今日缺口（招聘方首页）</div>
+<iframe src="pages/Gap.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:470px;top:0px;width:390px">
+<div class="card-title">订单群（求职者）</div>
+<iframe src="pages/Group.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:1410px;top:1928px;width:390px">
+<div class="card-title">订单群·已确认（求职者）</div>
+<iframe src="pages/GroupOK.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:1410px;top:0px;width:390px">
+<div class="card-title">今天（求职者首页）</div>
+<iframe src="pages/List.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:0px;top:0px;width:390px">
+<div class="card-title">订单详情（求职者）</div>
+<iframe src="pages/Main.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:940px;top:0px;width:390px">
+<div class="card-title">发布订单（招聘方）</div>
+<iframe src="pages/Publish.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:940px;top:1928px;width:390px">
+<div class="card-title">订单已上线·订单群二维码（招聘方）</div>
+<iframe src="pages/Qr.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:940px;top:964px;width:390px">
+<div class="card-title">审核未通过（招聘方）</div>
+<iframe src="pages/Review.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:470px;top:1928px;width:390px">
+<div class="card-title">订单看板·刚发布（招聘方）</div>
+<iframe src="pages/Seed.html" width="390" height="844" scrolling="no"></iframe>
+</div><div class="card" style="left:470px;top:964px;width:390px">
+<div class="card-title">候补中（求职者）</div>
+<iframe src="pages/Wait.html" width="390" height="844" scrolling="no"></iframe>
+</div>
+</div></div>
+<script>
+var stage=document.getElementById('stage'),vp=document.getElementById('viewport'),z=0.55;
+function apply(){stage.style.transform='scale('+z+')';document.getElementById('zoomval').textContent=Math.round(z*100)+'%';}
+function fit(){var w=vp.clientWidth-40;z=Math.min(0.8,w/2270);apply();}
+document.getElementById('fit').onclick=fit;
+document.getElementById('plus').onclick=function(){z=Math.min(1.5,z+0.1);apply();};
+document.getElementById('minus').onclick=function(){z=Math.max(0.2,z-0.1);apply();};
+document.getElementById('single').onclick=function(){window.location.href='index.html';};
+var DEMO_KEY='recruit_demo_data_v1',demoBtn=document.getElementById('demo');
+function demoOn(){try{var d=JSON.parse(localStorage.getItem(DEMO_KEY));return d?d.on!==false:true;}catch(e){return true;}}
+function syncDemo(){var on=demoOn();demoBtn.textContent=on?'清除模拟数据':'恢复模拟数据';demoBtn.classList.toggle('off',!on);}
+demoBtn.onclick=function(){
+  var d;try{d=JSON.parse(localStorage.getItem(DEMO_KEY))||{};}catch(e){d={};}
+  d.on=!demoOn();localStorage.setItem(DEMO_KEY,JSON.stringify(d));
+  syncDemo();
+  var fs=document.querySelectorAll('iframe');
+  for(var i=0;i<fs.length;i++){try{if(fs[i].contentWindow.DemoData)fs[i].contentWindow.DemoData.apply();}catch(e){}fs[i].src=fs[i].src;}
+};
+syncDemo();
+fit();
+</script></body></html>

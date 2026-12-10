@@ -1,0 +1,21 @@
+[Unit]
+Description=Zhaohuo Recruitment Platform (Node.js)
+After=network.target
+
+[Service]
+Type=simple
+User=zhaohuo
+Group=zhaohuo
+WorkingDirectory=/opt/recruit-server
+ExecStart=/usr/bin/node /opt/recruit-server/server.js
+Restart=always
+RestartSec=5
+Environment=PORT=3000
+Environment=NODE_ENV=production
+
+# 安全加固
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

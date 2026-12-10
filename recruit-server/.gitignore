@@ -1,0 +1,4 @@
+# 运行时生成的数据，不要上传/提交
+data/app.db
+data/app.db.bak
+data/secret.key

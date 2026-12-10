@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<title>招聘平台 V1 — 原稿单页浏览</title>
+<style>
+body{margin:0;background:#eceeeb;font-family:-apple-system,"PingFang SC",sans-serif;display:flex;flex-direction:column;align-items:center;min-height:100vh}
+header{width:100%;height:56px;background:#232724;color:#e8ece9;display:flex;align-items:center;gap:12px;padding:0 20px;box-sizing:border-box;position:sticky;top:0;z-index:5}
+header h1{font-size:15px;margin:0;font-weight:600}
+header select{margin-left:auto;background:#333a35;color:#e8ece9;border:1px solid #4a544d;border-radius:6px;padding:7px 10px;font-size:13px;max-width:320px}
+header button{background:#333a35;border:1px solid #4a544d;color:#e8ece9;border-radius:6px;padding:7px 12px;cursor:pointer;font-size:13px}
+header button.demo{background:#7a3428;border-color:#a24a38;color:#fff;margin-left:8px}
+header button.demo.off{background:#1f6b3f;border-color:#2c8a52}
+#wrap{margin:24px 0;box-shadow:0 8px 40px rgba(0,0,0,.14)}
+iframe{border:0;display:block;width:390px;height:844px;background:#fff}
+.tip{font-size:12px;color:#6b756d;margin:12px 0 0}
+</style></head><body>
+<header><h1>招聘平台 V1 · 原稿</h1>
+<select id="sel">
+<option value="pages/Feed.html">找活·图文卡（求职者）</option>
+<option value="pages/List.html">今天（求职者首页）</option>
+<option value="pages/Main.html">订单详情（求职者）</option>
+<option value="pages/Group.html">订单群（求职者）</option>
+<option value="pages/GroupOK.html">订单群·已确认（求职者）</option>
+<option value="pages/Done.html">报名成功（求职者）</option>
+<option value="pages/Wait.html">候补中（求职者）</option>
+<option value="pages/Empty.html">空状态（求职者）</option>
+<option value="pages/Gap.html">今日缺口（招聘方首页）</option>
+<option value="pages/Publish.html">发布订单（招聘方）</option>
+<option value="pages/Board.html">订单看板（招聘方）</option>
+<option value="pages/Seed.html">订单看板·刚发布（招聘方）</option>
+<option value="pages/Qr.html">订单已上线·二维码（招聘方）</option>
+<option value="pages/Review.html">审核未通过（招聘方）</option>
+</select>
+<button id="prev">上一页</button><button id="next">下一页</button><button id="canvas">画布总览</button><button id="demo" class="demo">清除模拟数据</button></header>
+<div class="tip">原始设计稿源码 · 100% 还原 · 当前默认打开「找活」页可看真实照片 · 「清除模拟数据」可一键还原为原稿占位</div>
+<div id="wrap"><iframe id="fr" src="pages/Feed.html"></iframe></div>
+<script>
+var sel=document.getElementById('sel'),fr=document.getElementById('fr');
+function go(){fr.src=sel.value;}
+sel.onchange=go;
+document.getElementById('prev').onclick=function(){sel.selectedIndex=(sel.selectedIndex-1+sel.options.length)%sel.options.length;go();};
+document.getElementById('next').onclick=function(){sel.selectedIndex=(sel.selectedIndex+1)%sel.options.length;go();};
+document.getElementById('canvas').onclick=function(){location.href='canvas.html';};
+var DEMO_KEY='recruit_demo_data_v1',demoBtn=document.getElementById('demo');
+function demoOn(){try{var d=JSON.parse(localStorage.getItem(DEMO_KEY));return d?d.on!==false:true;}catch(e){return true;}}
+function syncDemo(){var on=demoOn();demoBtn.textContent=on?'清除模拟数据':'恢复模拟数据';demoBtn.classList.toggle('off',!on);}
+demoBtn.onclick=function(){
+  var d;try{d=JSON.parse(localStorage.getItem(DEMO_KEY))||{};}catch(e){d={};}
+  d.on=!demoOn();localStorage.setItem(DEMO_KEY,JSON.stringify(d));
+  syncDemo();
+  try{fr.contentWindow.DemoData&&fr.contentWindow.DemoData.apply();}catch(e){}
+  fr.src=fr.src;
+};
+syncDemo();
+</script></body></html>

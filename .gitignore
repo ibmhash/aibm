@@ -1,0 +1,12 @@
+# 运行时生成的数据 / 密钥（切勿提交）
+*.db
+*.db.bak
+*.key
+*.log
+.env
+
+# 系统 / 编辑器杂项
+.DS_Store
+Thumbs.db
+*.swp
+node_modules/
